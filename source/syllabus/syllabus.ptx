@@ -275,7 +275,7 @@
     </row>
 
     <row>
-      <cell><alert>8/24</alert></cell>
+      <cell><alert>1/11</alert></cell>
       <cell>1.1 What can we expect</cell>
       <cell>1.2 Finding solutions to linear systems</cell>
       <cell>1.2 Finding solutions to linear systems</cell>
@@ -284,23 +284,23 @@
     </row>
 
     <row>
-      <cell><alert>8/31</alert></cell>
-        <cell>1.4 Pivots and their influence on solution spaces</cell>
+      <cell><alert>1/18</alert></cell>
+        <cell><em>No Class</em></cell>
+      <cell>1.4 Pivots and their influence on solution spaces</cell>
       <cell>2.1 Vectors and linear combinations</cell>
       <cell>2.1 Vectors and linear combinations</cell>
-      <cell>2.2 Matrix multiplication and linear combinations</cell>
     </row>
 
     <row>
-      <cell><alert>9/7</alert></cell>
-      <cell><em>No Class</em></cell>
+      <cell><alert>1/25</alert></cell>
+      <cell>2.2 Matrix multiplication and linear combinations</cell>
       <cell>2.2 Matrix multiplication and linear combinations</cell>
       <cell>2.3 The span of a set of vectors</cell>
       <cell>2.3 The span of a set of vectors</cell>
     </row>
 
     <row>
-      <cell><alert>9/14</alert></cell>
+      <cell><alert>2/1</alert></cell>
       <cell>2.4 Linear independence</cell>
       <cell>2.5 Matrix transformations</cell>
       <cell>2.5 Matrix transformations</cell>
@@ -308,42 +308,50 @@
     </row>
 
     <row>
-      <cell><alert>9/21</alert></cell>
-      <cell><alert>Review </alert></cell>
+      <cell><alert>2/8</alert></cell>
+      <cell>3.1 Invertibility</cell>
       <cell><alert>Exam 1</alert></cell>
       <cell>3.1 Invertibility</cell>
-      <cell>3.1 Invertibility</cell>
+      <cell>3.2 Bases and coordinate systems</cell>
       
     </row>
 
     <row>
-      <cell><alert>9/28</alert></cell>
-      <cell>3.2 Bases and coordinate systems</cell>
-      <cell>3.2 Bases and coordinate systems</cell>
-      <cell>3.3 Determinants</cell>
-      <cell>3.3 Determinants</cell>
-    </row>
-
-    <row>
-      <cell><alert>10/5</alert></cell>
-      <cell>3.4 Subspaces</cell>
-      <cell>3.4 Subspaces</cell>
-      <cell>4.1 An introduction to eigenvalues and eigenvectors</cell>
-      <cell>4.1 An introduction to eigenvalues and eigenvectors</cell>
-    </row>
-
-    <row>
-      <cell><alert>10/12</alert></cell>
+      <cell><alert>2/15</alert></cell>
       <cell><em>No Class</em></cell>
-      <cell><alert>Exam 2</alert></cell>
-      <cell>4.2 Finding eigenvalues and eigenvectors</cell>
-      <cell>4.2 Finding eigenvalues and eigenvectors</cell>
+      <cell>3.2 Bases and coordinate systems</cell>
+      <cell>3.3 Determinants</cell>
+      <cell>3.3 Determinants</cell>
     </row>
 
     <row>
-      <cell><alert>10/19</alert></cell>
+      <cell><alert>2/22</alert></cell>
+      <cell>3.4 Subspaces</cell>
+      <cell>3.4 Subspaces</cell>
+      <cell>4.1 An introduction to eigenvalues and eigenvectors</cell>
+      <cell>4.1 An introduction to eigenvalues and eigenvectors</cell>
+    </row>
+
+    <row>
+      <cell><alert>3/1</alert></cell>
+      <cell><em>No Class</em></cell>
+      <cell><em>No Class</em></cell>
+      <cell><em>No Class</em></cell>
+      <cell><em>No Class</em></cell>
+    </row>
+
+    <row>
+      <cell><alert>3/8</alert></cell>
+      <cell>4.2 Finding eigenvalues and eigenvectors</cell>
+      <cell>4.2 Finding eigenvalues and eigenvectors</cell>
       <cell>4.3 Diagonalization, similarity, and powers of a matrix</cell>
       <cell>4.3 Diagonalization, similarity, and powers of a matrix</cell>
+    </row>
+
+    <row>
+      <cell><alert>3/15</alert></cell>
+      <cell></cell>
+      <cell><alert>Exam 2</alert></cell>
       <cell>5.1 Definition of vector spaces</cell>
       <cell>5.1 Definition of vector spaces</cell>
     </row>
