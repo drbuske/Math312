@@ -8,7 +8,7 @@
     <title>Course Information</title>
 
     <p>
-      This is the syllabus for <term>Linear Algebra (MATH 312)</term> for Fall 2026.
+      This is the syllabus for <term>Linear Algebra (MATH 312)</term> for Spring 2027.
       It is a 4-credit course offered through St. Cloud State University.
       <!-- use a description list (dl) for short items -->
       <dl>
@@ -34,27 +34,27 @@
 
 <row>
 <cell> Mondays </cell> 
-<cell> 11:00-11:50, 1:00-2:50 </cell>   
+<cell> 9:00-9:50, 1:00-1:50 </cell>   
 </row>
 
 <row>
 <cell> Tuesdays </cell> 
-<cell> 2:00-2:50 </cell>   
+<cell> 9:00-9:50, 12:00-12:50 </cell>   
 </row>
 
 <row>
 <cell> Wednesdays </cell> 
-<cell> 9:00-10:50 </cell>   
+<cell>  </cell>   
 </row>
 
 <row>
 <cell> Thursdays </cell> 
-<cell> 1:00-2:50 </cell>   
+<cell> 8:00-9:50, 1:00-1:50 </cell>   
 </row>
 
 <row>
 <cell> Fridays </cell> 
-<cell> 11:00-11:50 </cell>  
+<cell> 8:00-9:50, 1:00-1:50 </cell>  
 </row>
 
 </tabular>
@@ -73,7 +73,7 @@
           <title>Class Meetings</title>
 
           <p>
-            We will meet Mondays, Tuesday, Thursdays, and Fridays from 10-10:50 AM in CH 234.     
+            We will meet Mondays, Tuesday, Thursdays, and Fridays from 11-11:50 AM in CH 24.     
           </p>
 
           <table xml:id="MeetingDates" >
@@ -188,7 +188,7 @@
 
           <p>Course ID: <term>342309</term></p>
 
-          <p>Enrollment key: <term>Buske312F26</term></p>
+          <p>Enrollment key: <term>Buske312Sp27</term></p>
         </li>
       </dl>
     </p>
@@ -535,13 +535,13 @@ This course is accelerated!  That means it moves at more than double the pace of
   </p> 
 
       <p>Course ID: <alert>342309</alert></p>
-      <p>Enrollment Key: <alert>Buske312F26</alert></p>
+      <p>Enrollment Key: <alert>Buske312Sp27</alert></p>
       </li>
 
       <li>
         <title>Written Exams</title>
         <p>
-          There will be five (5) written exams.  One of the written exams will be a comprehensive final.  All exams in this course will be taken in class.  
+          There will be four (4) written exams.  One of the written exams will be a comprehensive final.  All exams in this course will be taken in class.  
         </p>
 
         <p> Dates for the exams are included on the provided schedule.  Students with possible schedule conflicts should contact me in advance to discuss other possible days at which an exam could be taken. 
