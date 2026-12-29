@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <handout xml:id="courseproject312">
-<title>Course Project</title>
+  <title>Course Project: How ChatGPT Predicts the Next Word</title>
 
   <!-- <page>
     <p workspace="1in">
@@ -10,62 +10,186 @@
 
   </page> -->
 
-  <page>
-    
-  <p>Reserved for details on the course project.   
-  </p>
-  
- 
-  
 
-  <!-- <p>These assignments are intended to be formative in nature.  As such, the grading rubric in <xref ref="DailyPrep312Rubric"/> will be utilized.   
-  </p>
+  <introduction>
+    <p>
+      In 1998, Google revolutionized web search by treating the internet as a giant matrix and ranking webpages using a single eigenvector. Twenty-five years later, Large Language Models (LLMs) like ChatGPT use the exact same linear algebra toolkit—vectors, span, dot products, matrix multiplication, null spaces, and eigenvalues—to read context and predict the next word in a sentence.
+    </p>
+    <p>
+      In this two-part project, you will first work through the linear algebra behind <term>Google's PageRank algorithm</term> (following Section 4.5 of David Austin's <em>Understanding Linear Algebra</em>) and then build a multi-step miniature <term>Large Language Model</term> to see how modern AI processes word order, disambiguates meaning, trains its parameters, and predicts text.
+    </p>
+    <p>
+      <term>What You Will Submit:</term>
+    </p>
+    <ol>
+      <li>
+        <p><term>A Written Report (PDF, 4–5 pages):</term> Show your mathematical setups, include your SageMath outputs, and write clear, plain-English explanations aimed at a friend who has never taken linear algebra.</p>
+      </li>
+      <li>
+        <p><term>SageMath:</term> Clean SageMath code verifying all matrix and eigenvalue computations.</p>
+      </li>
+    </ol>
+  </introduction>
 
-  <table xml:id="DailyPrep312Rubric" >
-<title>Daily Prep Grading Rubric</title>
-<tabular halign="center" bottom="minor" top="minor">
-<row header="no" bottom="medium" top="medium">
-<cell> <alert>Score</alert> </cell>
-<cell> <alert>Description</alert> </cell>
-</row>
+  <section xml:id="part-1-pagerank">
+    <title>Part 1: Ranking the Web with Google's PageRank</title>
+    <p>
+      Suppose a tiny internet consists of <m>4</m> webpages—Page 1, Page 2, Page 3, and Page 4—with the following directed hyperlinks:
+    </p>
+    <ul>
+      <li><p>Page 1 links to Page 2 and Page 3.</p></li>
+      <li><p>Page 2 links only to Page 3.</p></li>
+      <li><p>Page 3 links to Page 1, Page 2, and Page 4.</p></li>
+      <li><p>Page 4 has no outgoing links (a <term>dangling node</term>).</p></li>
+    </ul>
+    <p>
+      Following David Austin's setup in Section 4.5, we model a <q>random web surfer</q> who clicks outgoing links at random. If a page has <m>k</m> outgoing links, the surfer follows each link with probability <m>1/k</m>. If a page has no outgoing links, the surfer jumps to any of the <m>4</m> pages with equal probability <m>1/4</m>.
+    </p>
+    <ol>
+      <li>
+        <p><term>Building the Stochastic Matrix <m>G</m>:</term> Construct the <m>4 \times 4</m> transition matrix <m>G</m>, where entry <m>G_{ij}</m> is the probability of moving from Page <m>j</m> to Page <m>i</m>. Verify that every column of <m>G</m> sums to <m>1</m> (making <m>G</m> a <term>stochastic matrix</term>).</p>
+      </li>
+      <li>
+        <p><term>Adding the Damping Factor (<q>Random Teleportation</q>):</term> To prevent surfers from getting trapped in closed loops, Google modifies <m>G</m> using a damping factor <m>\alpha = 0.85</m>:
+        <me>G' = 0.85\,G + 0.15\,H_4</me>
+        where <m>H_4</m> is the <m>4 \times 4</m> matrix with every entry equal to <m>1/4</m>. Use SageMath to compute <m>G'</m>. Explain why every entry of <m>G'</m> is strictly positive and why its columns still sum to <m>1</m>.</p>
+      </li>
+      <li>
+        <p><term>Finding the PageRank Vector:</term> Start with an equal probability vector <m>\mathbf{x}_0 = \begin{bmatrix} 0.25 &amp; 0.25 &amp; 0.25 &amp; 0.25 \end{bmatrix}^T</m>. Use SageMath to compute <m>(G')^{10}\mathbf{x}_0</m> and <m>(G')^{30}\mathbf{x}_0</m>, and also compute the eigenvectors of <m>G'</m> directly. Verify that the sequence converges to the unique steady-state eigenvector <m>\mathbf{q}</m> satisfying <m>G'\mathbf{q} = \mathbf{q}</m> (eigenvalue <m>\lambda = 1</m>), and rank the four webpages from most important to least important.</p>
+      </li>
+      <li>
+        <p><term>Plain-English Summary:</term> Explain to a layperson how the steady-state eigenvector <m>\mathbf{q}</m> measures webpage <q>importance</q>—specifically why a single link from a high-ranking page boosts a page's score more than several links from low-ranking pages.</p>
+      </li>
+    </ol>
+  </section>
 
-<row>
-<cell> 4 </cell> 
-<cell> All questions thoughtfully addressed with sufficient justifications provided. </cell>     
-</row>
+  <section xml:id="part-2-llms">
+    <title>Part 2: From Markov Chains to Modern Large Language Models</title>
+    <p>
+      In Part 1, a stochastic matrix predicted where a <q>random web surfer</q> would click next. Early language models worked the exact same way—treating text generation as a random walk from word to word. In this section, you will see why a basic PageRank-style word model fails, and how modern LLMs solve each limitation using introductory linear algebra.
+    </p>
 
-<row>
-<cell> 3 </cell>  
-<cell> More than 90% complete, but lacking key justifications </cell>  
-</row>
+    <subsection xml:id="llm-stage-a">
+      <title>Stage A: Why a Simple Markov Word Model Fails</title>
+      <p>
+        Suppose we train a simple language model on a 3-word vocabulary <m>\{\text{river},\; \text{bank},\; \text{flooded}\}</m> by counting how often each word immediately follows another in a book. This produces a column-stochastic transition matrix <m>T</m> (where column <m>j</m> gives the probabilities of the next word after word <m>j</m>):
+        <me>
+          T = \begin{bmatrix} 0.1 &amp; 0.2 &amp; 0.5 \\ 0.8 &amp; 0.1 &amp; 0.4 \\ 0.1 &amp; 0.7 &amp; 0.1 \end{bmatrix}
+        </me>
+      </p>
+      <ol>
+        <li>
+          <p><term>Short-Term Prediction:</term> Suppose a sentence starts with <q>river,</q> represented by <m>\mathbf{w}_0 = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}</m>. Compute <m>\mathbf{w}_1 = T\mathbf{w}_0</m> and <m>\mathbf{w}_2 = T^2\mathbf{w}_0</m>. According to <m>\mathbf{w}_1</m>, what is the most likely second word? According to <m>\mathbf{w}_2</m>, what is the most likely third word?</p>
+        </li>
+        <li>
+          <p><term>Long-Term Amnesia (Eigenvalues at Work):</term> Use SageMath to find the steady-state eigenvector <m>\mathbf{q}</m> of <m>T</m> (for <m>\lambda = 1</m>) and compare it to <m>T^{25}\mathbf{w}_0</m>. Also compute <m>T^{25}\mathbf{u}_0</m> starting from a completely different first word <m>\mathbf{u}_0 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}</m> (<q>flooded</q>). In plain English, explain what happens after <m>25</m> words and why a Markov chain model suffers from <q>amnesia</q> about how a paragraph began.</p>
+        </li>
+      </ol>
+    </subsection>
 
-<row>
-<cell> 2 </cell> 
-<cell> Submission looks to be a last-minute thought submitted with few if any explanations </cell>  
-</row>
+    <subsection xml:id="llm-stage-b">
+      <title>Stage B: Word Embeddings, Word Order, and Self-Attention</title>
+      <p>
+        Modern LLMs fix Markov amnesia by giving every word a rich <term>embedding vector</term> of features and letting every word in a sentence look directly at every other word simultaneously. Suppose our LLM represents words in <m>\mathbb{R}^4</m>, where the four coordinates measure:
+        <me>\mathbf{v} = \begin{bmatrix} \text{Money / Finance} \\ \text{Nature / Water} \\ \text{Action / Verb} \\ \text{Sentence Position} \end{bmatrix}</me>
+      </p>
+      <p>
+        Here are the base word vectors (before position is added):
+        <me>
+          \mathbf{v}_{\text{river}} = \begin{bmatrix} 0 \\ 10 \\ 0 \\ 0 \end{bmatrix}, \quad
+          \mathbf{v}_{\text{bank}} = \begin{bmatrix} 5 \\ 5 \\ 0 \\ 0 \end{bmatrix}, \quad
+          \mathbf{v}_{\text{flooded}} = \begin{bmatrix} 0 \\ 8 \\ 9 \\ 0 \end{bmatrix}, \quad
+          \mathbf{v}_{\text{loaned}} = \begin{bmatrix} 8 \\ 0 \\ 9 \\ 0 \end{bmatrix}
+        </me>
+      </p>
+      <ol start="3">
+        <li>
+          <p><term>Encoding Word Order via Vector Addition:</term> Matrix multiplication by itself cannot tell the difference between <q>river bank</q> and <q>bank river.</q> To fix this, an LLM adds a <term>positional encoding vector</term> <m>\mathbf{p}_k = \begin{bmatrix} 0 &amp; 0 &amp; 0 &amp; k \end{bmatrix}^T</m> to the <m>k</m>-th word in the sentence. For the 2-word phrase <q>river bank,</q> compute <m>\mathbf{x}_1 = \mathbf{v}_{\text{river}} + \mathbf{p}_1</m> and <m>\mathbf{x}_2 = \mathbf{v}_{\text{bank}} + \mathbf{p}_2</m>, and store them as columns of the <m>4 \times 2</m> sentence matrix <m>S = \begin{bmatrix} \mathbf{x}_1 &amp; \mathbf{x}_2 \end{bmatrix}</m>.</p>
+        </li>
+        <li>
+          <p><term>How Self-Attention Measures Relevance (Dot Products &amp; <m>S^T S</m>):</term> How does an LLM figure out which words in a sentence are related? It computes the <term>Gram (similarity) matrix</term> <m>M = S^T S</m>, whose entries are the pairwise dot products <m>\mathbf{x}_i \cdot \mathbf{x}_j</m>. Compute <m>M = S^T S</m>. Explain why the off-diagonal dot product <m>\mathbf{x}_1 \cdot \mathbf{x}_2</m> is large (<m>52</m>), whereas if the first word had been a pure finance word like <m>\mathbf{v}_{\text{money}} = \begin{bmatrix} 10 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}^T</m>, the dot product with <m>\mathbf{x}_2</m> would also be <m>52</m>—meaning <q>bank</q> naturally aligns with whichever context word is present.</p>
+        </li>
+        <li>
+          <p><term>Updating Meaning via Context Mixing (<m>S_{\text{new}} = SC</m>):</term> Based on the similarity scores in Step 4, the LLM builds a column-stochastic <term>Attention Matrix</term> <m>C = \begin{bmatrix} 0.8 &amp; 0.6 \\ 0.2 &amp; 0.4 \end{bmatrix}</m> (so <q>bank</q> blends <m>60\%</m> of <q>river</q> with <m>40\%</m> of itself). Compute <m>S_{\text{new}} = SC</m>. Compare the second column of <m>S_{\text{new}}</m> (call it <m>\mathbf{b}_{\text{new}}</m>) to the original <m>\mathbf{x}_2</m>: how did matrix multiplication resolve the ambiguity of the word <q>bank</q> while preserving information about its position?</p>
+        </li>
+      </ol>
+    </subsection>
 
-<row>
-<cell> 1 </cell> 
-<cell> Less than half of what was requested was submitted; little thought put into work </cell>   
-</row>
+    <subsection xml:id="llm-stage-c">
+      <title>Stage C: Predicting the Next Word and Training the Matrices</title>
+      <p>
+        Once the LLM has built the updated context vector <m>\mathbf{b}_{\text{new}}</m> for the end of <q>river bank _____,</q> it predicts the next word by multiplying <m>\mathbf{b}_{\text{new}}</m> by a <m>2 \times 4</m> <term>Prediction Matrix</term> <m>P</m> whose rows represent candidate next words (<q>flooded</q> and <q>loaned</q>):
+        <me>
+          P = \begin{bmatrix} \mathbf{v}_{\text{flooded}}^T \\ \mathbf{v}_{\text{loaned}}^T \end{bmatrix} = \begin{bmatrix} 0 &amp; 8 &amp; 9 &amp; 0 \\ 8 &amp; 0 &amp; 9 &amp; 0 \end{bmatrix}
+        </me>
+      </p>
+      <ol start="6">
+        <li>
+          <p><term>Scoring Candidate Words &amp; Blind Spots (Null Space):</term> Compute <m>\mathbf{scores} = P\,\mathbf{b}_{\text{new}}</m>. Which word wins (<q>flooded</q> or <q>loaned</q>), and by how many points? Next, find a basis for the <term>null space</term> <m>\text{Null}(P)</m> of <m>P</m>. In plain English, what does a vector in <m>\text{Null}(P)</m> represent for this language model—why is <m>P</m> completely <q>blind</q> to those input vectors?</p>
+        </li>
+        <li>
+          <p><term>What <q>Training an LLM</q> Means in Linear Algebra:</term> Suppose before training, the LLM had a poorly tuned prediction matrix <m>P_{\text{init}} = \begin{bmatrix} 1 &amp; 1 &amp; 0 &amp; 0 \\ 5 &amp; 2 &amp; 0 &amp; 0 \end{bmatrix}</m>. Compute <m>P_{\text{init}}\,\mathbf{b}_{\text{new}}</m> and show that this untrained model wrongly predicts <q>loaned</q> instead of <q>flooded.</q> During training, the LLM is shown billions of real sentences like <q>The river bank flooded</q> and adjusts the entries of its matrices so the correct word gets the highest score. Find a choice of entries for the first row of <m>P_{\text{init}}</m> (keeping the second row fixed) so that <q>flooded</q> scores at least <m>50</m> points higher than <q>loaned</q> on <m>\mathbf{b}_{\text{new}}</m>.</p>
+        </li>
+        <li>
+          <p><term>Big-Picture Synthesis for a Layperson:</term> Write a cohesive 1–2 paragraph summary comparing <term>Google PageRank</term> and <term>Large Language Models</term>. Explain how both technologies convert human knowledge (hyperlinks vs. text) into large matrices, why PageRank looks for a single static eigenvector (<m>\lambda = 1</m>), and why an LLM dynamically mixes word vectors (<m>SC</m>) and takes dot products (<m>P\,\mathbf{b}_{\text{new}}</m>) to predict text.</p>
+        </li>
+      </ol>
+    </subsection>
+  </section>
 
-<row>
-<cell> 0 </cell> 
-<cell> No submission </cell> 
-</row>
-
-</tabular>
-</table> -->
-
- </page> 
-
- <page> 
-
-   <!--  <p>Based on the calendar found in <xref ref="schedule-dailyprep-table"/>, please submit your attempts to respond to the questions in each Preview Activity.  <alert>Submissions will be limited to a single file.  Please convert that single file to PDF before submission to D2L Brightspace.</alert>
-  </p> -->
-
-
-
-</page>
-
+  <section xml:id="proj-rubric">
+    <title>Project Grading Rubric (25 Points)</title>
+    <dl>
+      <li>
+        <title>Linear Algebra Accuracy (10 pts)</title>
+        <p>
+          <alert>9–10 pts (Exemplary):</alert> Stochastic matrices <m>G, G', T</m>, steady-state eigenvectors (<m>\lambda = 1</m>), positional addition, Gram matrix <m>S^T S</m>, context product <m>SC</m>, and null space / prediction calculations are completely accurate.
+        </p>
+        <p>
+          <alert>6–8 pts (Developing):</alert> Correct setups, but minor arithmetic, transpose, or null-space errors occur.
+        </p>
+        <p>
+          <alert>0–5 pts (Needs Improvement):</alert> Major errors in matrix multiplication, stochastic normalization, or eigenvector setup.
+        </p>
+      </li>
+      <li>
+        <title>Layperson Explanations (8 pts)</title>
+        <p>
+          <alert>7–8 pts (Exemplary):</alert> Explanations clearly translate every mathematical step—steady-state eigenvectors, Markov amnesia, positional encoding, dot-product attention, and training—into intuitive, jargon-free language.
+        </p>
+        <p>
+          <alert>4–6 pts (Developing):</alert> Explanations are mathematically sound but read like textbook proofs rather than clear explanations for a non-mathematician.
+        </p>
+        <p>
+          <alert>0–3 pts (Needs Improvement):</alert> Explanations are missing, superficial, or misstate how the linear algebra connects to PageRank and LLMs.
+        </p>
+      </li>
+      <li>
+        <title>SageMath Verification (5 pts)</title>
+        <p>
+          <alert>5 pts (Exemplary):</alert> SageMath is clean from top to bottom and matches all numerical results in the report.
+        </p>
+        <p>
+          <alert>3–4 pts (Developing):</alert> SageMath executes with minor issues.
+        </p>
+        <p>
+          <alert>0–2 pts (Needs Improvement):</alert> SageMath is missing or fails to execute.
+        </p>
+      </li>
+      <li>
+        <title>Organization &amp; Timeliness (2 pts)</title>
+        <p>
+          <alert>2 pts (Exemplary):</alert> Well-organized, easy to read, and submitted on time.
+        </p>
+        <p>
+          <alert>1 pt (Developing):</alert> Loosely organized or submitted within 48 hours past the deadline.
+        </p>
+        <p>
+          <alert>0 pts (Automatic Zero):</alert> Incomplete or submitted more than 48 hours late.
+        </p>
+      </li>
+    </dl>
+  </section>
 </handout>
+
+
