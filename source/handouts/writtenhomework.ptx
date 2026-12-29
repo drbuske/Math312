@@ -18,7 +18,7 @@
   <p>Solutions to these exercises must be <alert>written by hand</alert> and not typed.  In addition, some exercises may require you to do a screen capture.  These include exercises in which Sage calculations are done and Checkpoint exercises in which you drag and drop answers.  Your goal is to effectively communicate these solutions.  <alert>Submissions will be limited to a single file.  Please convert that single file to PDF before submission.</alert>
   </p>
 
-  <p>If you struggle on some of these exercises, it is natural to turn to an AI system for help.  If you do so, please be sure to document such aid in your submission.  But be aware that as of 2026, AI LLM's often hallucinate and produce incorrect mathematics.  So be careful in just assuming what is being returned to you is correct.  
+  <p>If you struggle on some of these exercises, it is natural to turn to an AI system for help.  If you do so, please be sure to document such aid in your submission.  But be aware that as of 2027, AI LLM's sometimes hallucinate and produce incorrect mathematics.  Be very careful in assuming what is being returned to you is correct.  
   </p>
 
   <p>The grading rubric for homework assignments is found below.  Because of the fast-paced nature of the course, it will be nearly impossible to provide meaningful feedback prior to taking an exam on that same topic (which may be that same day).  Naturally AI can help provide feedback (assuming you are willing to upload the questions and your written work to such an interface...such effort is not required).  
@@ -28,7 +28,7 @@
 
   <page>
 
-  <table xml:id="Homework312Rubric" >
+<!--   <table xml:id="Homework312Rubric" >
 <title>Written Homework Grading Rubric</title>
 <tabular halign="center" bottom="minor" top="minor">
 <row header="no" bottom="medium" top="medium">
@@ -164,7 +164,42 @@
 </row>
 
 </tabular>
+</table> -->
+
+<table>
+  <title>Written Homework Grading Rubric</title>
+  <tabular halign="left" top="minor" bottom="minor" left="minor" right="minor">
+    <col width="22%"/>
+    <col width="26%"/>
+    <col width="26%"/>
+    <col width="26%"/>
+    <row header="yes" bottom="medium">
+      <cell>Category</cell>
+      <cell>Full Credit</cell>
+      <cell>Partial Credit</cell>
+      <cell>Minimal / No Credit</cell>
+    </row>
+    <row>
+      <cell><p><term>Completeness &amp; Effort</term> (4 pts)</p></cell>
+      <cell><p><alert>4 pts:</alert> Every assigned problem is attempted with genuine mathematical effort (no blank problems or unsupported final answers).</p></cell>
+      <cell><p><alert>2 pts:</alert> Most problems (at least 75%) are attempted with clear work shown, or several problems contain only minimal setup.</p></cell>
+      <cell><p><alert>0–1 pt:</alert> Less than 75% of problems are attempted, or work consists mostly of copied answers without supporting steps.</p></cell>
+    </row>
+    <row>
+      <cell><p><term>Mathematical Communication &amp; Presentation</term> (4 pts)</p></cell>
+      <cell><p><alert>4 pts:</alert> Work is neat, organized, and easy to follow; proper notation is used (e.g., vector arrows/boldface, matrix brackets, clear row operations), and explanations use complete sentences.</p></cell>
+      <cell><p><alert>2 pts:</alert> Work is generally readable, but steps are occasionally hard to follow, notation is sloppy (e.g., equating matrices to scalars), or explanations lack clarity.</p></cell>
+      <cell><p><alert>0–1 pt:</alert> Work is disorganized, illegible, lacks logical flow, or omits written explanations where required.</p></cell>
+    </row>
+    <row>
+      <cell><p><term>Timeliness</term> (2 pts)</p></cell>
+      <cell><p><alert>2 pts:</alert> Submitted on or before the posted due date and time.</p></cell>
+      <cell><p><alert>1 pt:</alert> Submitted within 48 hours after the deadline (maximum possible total score on the assignment is 9/10).</p></cell>
+      <cell><p><alert>0 pts (Automatic Zero):</alert> Submitted more than 48 hours late (or after solutions are posted). <alert>Submissions past this cutoff are not accepted and earn 0/10 overall.</alert></p></cell>
+    </row>
+  </tabular>
 </table>
+
 
 </page>
 
@@ -201,7 +236,7 @@ https://drbuske.github.io/linearalgebra/sec-pivots.html#ula-proteus-1-4-pivots-r
       <title>Hwk 3 (2.1, 2.2)</title>
       <p>
         <alert><url href="
-https://drbuske.github.io/linearalgebra/sec-vectors-lin-combs.html#sec-vectors-lin-combs-6">2.1</url>:</alert> Exercises #1, 2, 4, 5
+https://drbuske.github.io/linearalgebra/sec-vectors-lin-combs.html#sec-vectors-lin-combs-6">2.1</url>:</alert> Exercises #1,2,4,5
       </p>
       <p>
         <alert><url href=" 
@@ -343,7 +378,7 @@ https://drbuske.github.io/linearalgebra/sec-least-squares.html#ula-proteus-6-5-f
     </row>
 
     <row>
-      <cell><alert>8/24</alert></cell>
+      <cell><alert>1/11</alert></cell>
       <cell></cell>
       <cell></cell>
       <cell></cell>
@@ -352,7 +387,7 @@ https://drbuske.github.io/linearalgebra/sec-least-squares.html#ula-proteus-6-5-f
     </row>
 
     <row>
-      <cell><alert>8/31</alert></cell>
+      <cell><alert>1/18</alert></cell>
         <cell></cell>
       <cell></cell>
       <cell>Hwk 1 Due</cell>
@@ -360,40 +395,40 @@ https://drbuske.github.io/linearalgebra/sec-least-squares.html#ula-proteus-6-5-f
     </row>
 
     <row>
-      <cell><alert>9/7</alert></cell>
+      <cell><alert>1/25</alert></cell>
       <cell></cell>
       <cell>Hwk 2 Due</cell>
       <cell></cell>
+      <cell></cell>
+    </row>
+
+    <row>
+      <cell><alert>2/1</alert></cell>
+      <cell></cell>
       <cell>Hwk 3 Due</cell>
-    </row>
-
-    <row>
-      <cell><alert>9/14</alert></cell>
       <cell></cell>
-      <cell></cell>
-      <cell></cell>
-      <cell></cell>
-    </row>
-
-    <row>
-      <cell><alert>9/21</alert></cell>
       <cell>Hwk 4 Due</cell>
+    </row>
+
+    <row>
+      <cell><alert>2/8</alert></cell>
       <cell></cell>
+      <cell>Hwk 5 Due</cell>
       <cell></cell>
       <cell></cell>
       
     </row>
 
     <row>
-      <cell><alert>9/28</alert></cell>
-      <cell>Hwk 5 Due</cell>
+      <cell><alert>2/15</alert></cell>
+      <cell></cell>
       <cell></cell>
       <cell></cell>
       <cell></cell>
     </row>
 
     <row>
-      <cell><alert>10/5</alert></cell>
+      <cell><alert>2/22</alert></cell>
       <cell></cell>
       <cell>Hwk 6 Due</cell>
       <cell></cell>
@@ -401,7 +436,15 @@ https://drbuske.github.io/linearalgebra/sec-least-squares.html#ula-proteus-6-5-f
     </row>
 
     <row>
-      <cell><alert>10/12</alert></cell>
+      <cell><alert>3/1</alert></cell>
+      <cell></cell>
+      <cell></cell>
+      <cell></cell>
+      <cell></cell>
+    </row>
+
+    <row>
+      <cell><alert>3/8</alert></cell>
       <cell></cell>
       <cell>Hwk 7 Due</cell>
       <cell></cell>
@@ -409,23 +452,15 @@ https://drbuske.github.io/linearalgebra/sec-least-squares.html#ula-proteus-6-5-f
     </row>
 
     <row>
-      <cell><alert>10/19</alert></cell>
+      <cell><alert>3/15</alert></cell>
       <cell></cell>
-      <cell></cell>
-      <cell></cell>
-      <cell></cell>
-    </row>
-
-    <row>
-      <cell><alert>10/26</alert></cell>
       <cell>Hwk 8 Due</cell>
       <cell></cell>
       <cell></cell>
-      <cell></cell>
     </row>
 
     <row>
-      <cell><alert>11/2</alert></cell>
+      <cell><alert>3/22</alert></cell>
       <cell>Hwk 9 Due</cell>
       <cell></cell>
       <cell></cell>
@@ -433,7 +468,7 @@ https://drbuske.github.io/linearalgebra/sec-least-squares.html#ula-proteus-6-5-f
     </row>
 
     <row>
-      <cell><alert>11/9</alert></cell>
+      <cell><alert>3/29</alert></cell>
       <cell>Hwk 10 Due</cell>
       <cell></cell>
       <cell></cell>
@@ -441,27 +476,35 @@ https://drbuske.github.io/linearalgebra/sec-least-squares.html#ula-proteus-6-5-f
     </row>
 
     <row>
-      <cell><alert>11/16</alert></cell>
-      <cell></cell>
+      <cell><alert>4/5</alert></cell>
       <cell>Hwk 11 Due</cell>
       <cell></cell>
       <cell></cell>
+      <cell></cell>
     </row>
 
     <row>
-      <cell><alert>11/23</alert></cell>
+      <cell><alert>4/12</alert></cell>
+      <cell></cell>
+      <cell></cell>
+            <cell></cell>
+            <cell></cell>
+    </row>
+
+    <row>
+      <cell><alert>4/19</alert></cell>
       <cell></cell>
       <cell>Hwk 12 Due</cell>
-            <cell></cell>
-            <cell></cell>
+      <cell></cell>
+      <cell></cell>
     </row>
 
-    <row>
-      <cell><alert>11/30</alert></cell>
-      <cell></cell>
-      <cell></cell>
+        <row>
+      <cell><alert>4/26</alert></cell>
       <cell></cell>
       <cell>Hwk 13 Due</cell>
+      <cell></cell>
+      <cell></cell>
     </row>
 
   </tabular>

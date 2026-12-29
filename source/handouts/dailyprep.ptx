@@ -15,9 +15,11 @@
   <p>The best way to fully benefit from our class time together is to be reasonably prepared for class.  To that end, each section of the text includes a Preview Activity.  These activities are connected questions that prepare you for what is coming in a given section through recall of key ideas of previous mathematics you have learned.  They are often constructive and highlight a core idea of the section.    
   </p>
   
+  <p>For each section of the text, you are encouraged to try the Preview Activity as written in the text prior to attempting the associated activity found in the MyOpenMath platform (which will be graded).  The Daily Prep is intended to be formative in nature and the best way to gain from each experience is through putting thought into these brief questions found in the text.  </p>
+ 
+  
 
-
-  <p>These assignments are intended to be formative in nature.  As such, the grading rubric in <xref ref="DailyPrep312Rubric"/> will be utilized.   
+  <!-- <p>These assignments are intended to be formative in nature.  As such, the grading rubric in <xref ref="DailyPrep312Rubric"/> will be utilized.   
   </p>
 
   <table xml:id="DailyPrep312Rubric" >
@@ -54,17 +56,17 @@
 </row>
 
 </tabular>
-</table>
+</table> -->
 
  </page> 
 
  <page> 
 
-    <p>Based on the calendar found in <xref ref="schedule-dailyprep-table"/>, please submit your attempts to respond to the questions in each Preview Activity.  <alert>Submissions will be limited to a single file.  Please convert that single file to PDF before submission to D2L Brightspace.</alert>
-  </p>
+   <!--  <p>Based on the calendar found in <xref ref="schedule-dailyprep-table"/>, please submit your attempts to respond to the questions in each Preview Activity.  <alert>Submissions will be limited to a single file.  Please convert that single file to PDF before submission to D2L Brightspace.</alert>
+  </p> -->
 
   <p>
-    In <xref ref="schedule-dailyprep-table"/> are deadlines for the daily prep assignments to be uploaded to D2L for grading.  
+    In <xref ref="schedule-dailyprep-table"/> are deadlines for the daily prep assignments to be completed on the MyOpenMath platform.  
   </p>
 
 <table xml:id="schedule-dailyprep-table">
@@ -80,7 +82,7 @@
     </row>
 
     <row>
-      <cell><alert>8/24</alert></cell>
+      <cell><alert>1/11</alert></cell>
       <cell></cell>
       <cell>DP 1.2 Due</cell>
       <cell></cell>
@@ -89,23 +91,23 @@
     </row>
 
     <row>
-      <cell><alert>8/31</alert></cell>
-        <cell>DP 1.4 Due</cell>
+      <cell><alert>1/18</alert></cell>
+        <cell></cell>
+      <cell>DP 1.4 Due</cell>
       <cell>DP 2.1 Due</cell>
       <cell></cell>
-      <cell>DP 2.2 Due</cell>
     </row>
 
     <row>
-      <cell><alert>9/7</alert></cell>
-      <cell></cell>
+      <cell><alert>1/25</alert></cell>
+      <cell>DP 2.2 Due</cell>
       <cell></cell>
       <cell>DP 2.3 Due</cell>
       <cell></cell>
     </row>
 
     <row>
-      <cell><alert>9/14</alert></cell>
+      <cell><alert>2/1</alert></cell>
       <cell>DP 2.4 Due</cell>
       <cell>DP 2.5 Due</cell>
       <cell></cell>
@@ -113,24 +115,24 @@
     </row>
 
     <row>
-      <cell><alert>9/21</alert></cell>
+      <cell><alert>2/8</alert></cell>
       <cell></cell>
       <cell></cell>
       <cell>DP 3.1 Due</cell>
-      <cell></cell>
+      <cell>DP 3.2 Due</cell>
       
     </row>
 
     <row>
-      <cell><alert>9/28</alert></cell>
-      <cell>DP 3.2 Due</cell>
+      <cell><alert>2/15</alert></cell>
+      <cell></cell>
       <cell></cell>
       <cell>DP 3.3 Due</cell>
       <cell></cell>
     </row>
 
     <row>
-      <cell><alert>10/5</alert></cell>
+      <cell><alert>2/22</alert></cell>
       <cell>DP 3.4 Due</cell>
       <cell></cell>
       <cell>DP 4.1 Due</cell>
@@ -138,65 +140,73 @@
     </row>
 
     <row>
-      <cell><alert>10/12</alert></cell>
+      <cell><alert>3/1</alert></cell>
       <cell></cell>
       <cell></cell>
+      <cell></cell>
+      <cell></cell>
+    </row>
+
+    <row>
+      <cell><alert>3/8</alert></cell>
       <cell>DP 4.2 Due</cell>
       <cell></cell>
-    </row>
-
-    <row>
-      <cell><alert>10/19</alert></cell>
       <cell>DP 4.3 Due</cell>
       <cell></cell>
-      <cell>DP 5.1 Due</cell>
+    </row>
+
+    <row>
+      <cell><alert>3/15</alert></cell>
+      <cell></cell>
+      <cell></cell>
+      <cell>DP 5.1 Due </cell>
       <cell></cell>
     </row>
 
     <row>
-      <cell><alert>10/26</alert></cell>
-      <cell></cell>
+      <cell><alert>3/22</alert></cell>
       <cell>DP 5.2 Due</cell>
+      <cell></cell>
       <cell>DP 5.3 Due</cell>
       <cell></cell>
     </row>
 
     <row>
-      <cell><alert>11/2</alert></cell>
-      <cell>DP 5.4 Due</cell>
+      <cell><alert>3/29</alert></cell>
+      <cell>DP 5.4 Due </cell>
       <cell></cell>
-      <cell></cell>
-      <cell></cell>
-    </row>
-
-    <row>
-      <cell><alert>11/9</alert></cell>
-      <cell>DP 6.1 Due</cell>
-      <cell></cell>
-      <cell>DP 6.2 Due</cell>
+      <cell>DP 6.1 Due </cell>
       <cell></cell>
     </row>
 
     <row>
-      <cell><alert>11/16</alert></cell>
+      <cell><alert>4/5</alert></cell>
+      <cell>DP 6.2 Due </cell>
+      <cell></cell>
+      <cell></cell>
       <cell>DP 6.3 Due</cell>
-      <cell></cell>
-      <cell>DP 6.4 Due</cell>
-      <cell></cell>
     </row>
 
     <row>
-      <cell><alert>11/23</alert></cell>
+      <cell><alert>4/12</alert></cell>
+      <cell></cell>
+      <cell></cell>
+            <cell>DP 6.4 Due</cell>
+            <cell></cell>
+    </row>
+
+    <row>
+      <cell><alert>4/19</alert></cell>
       <cell>DP 6.5 Due</cell>
       <cell></cell>
-            <cell></cell>
-            <cell></cell>
+      <cell>DP 7.1 Due</cell>
+      <cell></cell>
     </row>
 
-    <row>
-      <cell><alert>11/30</alert></cell>
+        <row>
+      <cell><alert>4/26</alert></cell>
       <cell></cell>
-      <cell>DP 7.1 Due</cell>
+      <cell></cell>
       <cell></cell>
       <cell></cell>
     </row>

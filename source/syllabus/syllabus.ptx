@@ -34,7 +34,7 @@
 
 <row>
 <cell> Mondays </cell> 
-<cell> 9:00-9:50, 1:00-1:50 </cell>   
+<cell> 8:00-8:50, 1:00-1:50 </cell>   
 </row>
 
 <row>
@@ -54,7 +54,7 @@
 
 <row>
 <cell> Fridays </cell> 
-<cell> 8:00-9:50, 1:00-1:50 </cell>  
+<cell> 8:00-8:50, 1:00-1:50 </cell>  
 </row>
 
 </tabular>
@@ -73,7 +73,7 @@
           <title>Class Meetings</title>
 
           <p>
-            We will meet Mondays, Tuesday, Thursdays, and Fridays from 11-11:50 AM in CH 24.     
+            We will meet Mondays, Tuesdays, Thursdays, and Fridays from 11-11:50 AM in CH 24.     
           </p>
 
           <table xml:id="MeetingDates" >
@@ -106,7 +106,7 @@
 
 <row>
 <cell> <line> Final Exam </line> <line> (1.1-7.1) </line> </cell> 
-<cell> <line> Wednesday, December 9 </line> <line> (9:55 AM - 12:10 PM) </line></cell>  
+<cell> <line> Monday, May 3 </line> <line> (9:55 AM - 12:10 PM) </line></cell>  
 </row>
 
 </tabular>
@@ -146,7 +146,7 @@
 
         <li>
           <p>
-            In this course, students are likely to use AI tools to enhance their learning experience. However, it is essential to use these tools ethically and responsibly. AI can be a valuable resource for understanding complex concepts and solving problems, but it should not replace your own critical thinking and problem-solving efforts. All submitted work must be your own, and any assistance from AI tools must be properly acknowledged on written work.  The use of AI is forbidden on assessments of your knowledge (e.g. exams, MyOpenMath). Using AI to complete work without acknowledgment will be considered a violation of academic integrity policies.  In mathematics, AI often gives incorrect responses (i.e. hallucinations) and large language models such as ChatGPT are widely deemed “unreliable” in doing mathematics.  Relaying AI responses that are incorrect will earn no credit.  However, not acknowledging the use of AI in a response is far worse – it is academic misconduct.   
+            In this course, students are likely to use AI tools to enhance their learning experience. However, it is essential to use these tools ethically and responsibly. AI can be a valuable resource for understanding complex concepts and solving problems, but it should not replace your own critical thinking and problem-solving efforts. All submitted work must be your own, and any assistance from AI tools must be properly acknowledged on your work.  The use of AI is forbidden on summative assessments of your knowledge (e.g. exams). Using AI to complete work without acknowledgment will be considered a violation of academic integrity policies.  In mathematics, AI often gives incorrect responses (i.e. hallucinations) and large language models such as ChatGPT, Copilot, and Claude are widely deemed “unreliable” in doing mathematics.  Relaying AI responses that are incorrect will earn no credit.  However, not acknowledging the use of AI in a response is far worse – it is academic misconduct.   
           </p>
         </li>
 
@@ -186,7 +186,7 @@
             Electronic homework will be done via the <url href="http://www.myopenmath.com" visual="MyOpenMath"/> platform located at <url href="http://www.myopenmath.com" visual="http://www.myopenmath.com"/>.  A free account can be attained by using any email address and choosing a password.  Please use your real name as grades need to be manually transferred to D2L.  
           </p>
 
-          <p>Course ID: <term>342309</term></p>
+          <p>Course ID: <term>359195</term></p>
 
           <p>Enrollment key: <term>Buske312Sp27</term></p>
         </li>
@@ -198,7 +198,7 @@
       <title>Course Overview</title>
 
       <p>
-        People learn mathematics by <em>doing</em> mathematics.  You are well-advised to <em>do</em> mathematics each day.  The course calendar has dates for each topic.  Each section of the text contains videos, readings, core activities, and exercises to prepare you for each graded assessment.  Procrastination will not serve you well.  A number of tools are available to support you, but the most important tool will be your dedicated effort.  
+        People learn mathematics by <em>doing</em> mathematics.  You are well-advised to <em>do</em> mathematics each day.  The course calendar has dates for each topic.  Each section of the text contains videos, readings, core activities, and exercises to prepare you for each summative, graded assessment.  Procrastination will not serve you well.  A number of tools are available to support you, but the most important tool will be your dedicated effort.  
       </p>
     </paragraphs>
   </section>
@@ -350,38 +350,38 @@
 
     <row>
       <cell><alert>3/15</alert></cell>
-      <cell></cell>
+      <cell>5.1 Definition of vector spaces</cell>
       <cell><alert>Exam 2</alert></cell>
       <cell>5.1 Definition of vector spaces</cell>
       <cell>5.1 Definition of vector spaces</cell>
     </row>
 
     <row>
-      <cell><alert>10/26</alert></cell>
-      <cell>5.1 Definition of vector spaces</cell>
+      <cell><alert>3/22</alert></cell>
       <cell>5.2 Linear combinations, span, and independence</cell>
+      <cell><em>No Class</em></cell>
       <cell>5.3 Vector subspaces</cell>
       <cell>5.3 Vector subspaces</cell>
     </row>
 
     <row>
-      <cell><alert>11/2</alert></cell>
+      <cell><alert>3/29</alert></cell>
       <cell>5.4 Basis and dimension</cell>
       <cell>5.4 Basis and dimension</cell>
-      <cell><alert>Review</alert></cell>
+      <cell>6.1 The dot product</cell>
+      <cell>6.1 The dot product</cell>
+    </row>
+
+    <row>
+      <cell><alert>4/5</alert></cell>
+      <cell>6.2 Orthogonal complements and the matrix transpose</cell>
+      <cell>6.2 Orthogonal complements and the matrix transpose</cell>
       <cell><alert>Exam 3</alert></cell>
+      <cell>6.3 Orthogonal bases and projections</cell>
     </row>
 
     <row>
-      <cell><alert>11/9</alert></cell>
-      <cell>6.1 The dot product</cell>
-      <cell>6.1 The dot product</cell>
-      <cell>6.2 Orthogonal complements and the matrix transpose</cell>
-      <cell>6.2 Orthogonal complements and the matrix transpose</cell>
-    </row>
-
-    <row>
-      <cell><alert>11/16</alert></cell>
+      <cell><alert>4/12</alert></cell>
       <cell>6.3 Orthogonal bases and projections</cell>
       <cell>6.3 Orthogonal bases and projections</cell>
       <cell>6.4 Finding orthogonal bases</cell>
@@ -389,19 +389,19 @@
     </row>
 
     <row>
-      <cell><alert>11/23</alert></cell>
+      <cell><alert>4/19</alert></cell>
       <cell>6.5 Orthogonal least squares</cell>
-      <cell><alert>Exam 4</alert></cell>
-            <cell><em>No class</em></cell>
-            <cell><em>No class</em></cell>
+      <cell>6.5 Orthogonal least squares</cell>
+      <cell>7.1 Symmetric matrices</cell>
+      <cell>7.1 Symmetric matrices</cell>
     </row>
 
     <row>
-      <cell><alert>11/30</alert></cell>
-      <cell>6.5 Orthogonal least squares</cell>
-      <cell>7.1 Symmetric matrices</cell>
-      <cell>7.1 Symmetric matrices</cell>
+      <cell><alert>4/26</alert></cell>
       <cell><alert>Review</alert></cell>
+      <cell><alert>Review</alert></cell>
+      <cell></cell>
+      <cell></cell>
     </row>
 
   </tabular>
@@ -507,6 +507,12 @@ This course is accelerated!  That means it moves at more than double the pace of
 
   </section> 
 
+      <xi:include href="../handouts/dailyprep.ptx" /> 
+
+      <xi:include href="../handouts/writtenhomework.ptx" /> 
+
+      <xi:include href="../handouts/courseproject.ptx" /> 
+
   <!-- Other subsections for larger dividers -->
   <section xml:id="sec-assessments">
     <title>Assessments and Grades</title>
@@ -515,10 +521,8 @@ This course is accelerated!  That means it moves at more than double the pace of
 <dl>
   
   <li>
-        <title>Daily Prep</title>
-        <p>
-          Near the beginning of each section of the textbook is a Preview Activity.   Directions for completing these and the grading rubric can be found under the <alert>Daily Prep</alert> section of this website.  This particular assessment is <em>formative</em> rather than <em>summative</em> and the goal is to prepare you to better digest material discussed each day in class.   
-        </p>
+        <!-- <title>Daily Prep</title> -->
+        
 
         <!-- <p>A syllabus quiz will be taking during the first week.  These points will count towards written homework.
         </p> -->
@@ -540,12 +544,28 @@ This course is accelerated!  That means it moves at more than double the pace of
     </title>
   
   <p> Associated with the course is an open source (FREE) electronic homework system (MyOpenMath).  We will use this for MOMwork.  To access this, use the link <url href="https://www.myopenmath.com/" visual="https://www.myopenmath.com/"/>.
-  </p> 
-
-      <p>Course ID: <alert>342309</alert></p>
-      <p>Enrollment Key: <alert>Buske312Sp27</alert></p>
+  </p>
+    <p></p>
+    <p>Course ID: <alert>359195</alert></p>
+    <p>Enrollment Key: <alert>Buske312Sp27</alert></p>
+    </li>
+    <li>
+      <title>Daily Prep</title>
+  <p> Near the beginning of each section of the textbook is a Preview Activity.   These activities intend to prepare you to better understand that new section of the text by using prior knowledge to construct or motivate a new concept.  By the beginning of class on the date we plan to discuss a given section of new content, you will complete a short Daily Prep activity based on the Preview Activity in the text but found in the MyOpenMath platform.      
+        </p>
       </li>
-
+      <li>
+        <title>MyOpenMath Homework</title>
+        <p>
+          Roughly one week after we discuss a given section of content from the textbook in class, you will complete a MyOpenMath Homework assignment.  These assignments aim to help you practice your newly acquired skills in preparation for upcoming exams.  
+        </p>
+      </li>
+      
+<li> <title>Project</title>
+  <p>
+    One course project will be completed this term.  Details on the project can be found under the <alert>Project</alert> section of this website.  
+  </p>
+</li>
       <li>
         <title>Written Exams</title>
         <p>
@@ -598,23 +618,28 @@ This course is accelerated!  That means it moves at more than double the pace of
 </row>
 
 <row>
-<cell> Daily Prep (Preview Activities) </cell> 
-<cell> 10% </cell>     
+<cell> Daily Prep (in MyOpenMath) </cell> 
+<cell> 7% </cell>     
 </row>
 
 <row>
-<cell> MOMwork (MyOpenMath) </cell> 
-<cell> 15% </cell>     
+<cell> Electronic Homework (in MyOpenMath) </cell> 
+<cell> 13% </cell>     
 </row>
 
 <row>
 <cell> Written Homework </cell> 
-<cell> 20% </cell>    
+<cell> 15% </cell>    
+</row>
+
+<row>
+<cell> Project </cell> 
+<cell> 5% </cell>  
 </row>
 
 <row>
 <cell> Exams </cell> 
-<cell> 55% </cell>  
+<cell> 60% </cell>  
 </row>
 
 </tabular>
