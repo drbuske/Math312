@@ -106,16 +106,16 @@ var ptx_lunr_docs = [
   "type": "Handout",
   "number": "",
   "title": "Course Project: How ChatGPT Predicts the Next Word",
-  "body": " Course Project: How ChatGPT Predicts the Next Word    At its core, a Large Language Model (LLM) like ChatGPT is an autocomplete machine: you give it a sequence of words, and it calculates a score for every word in its dictionary to predict which word comes next. Remarkably, it does this without rules of grammar—it uses only vectors and matrix multiplication .  In this project, you will trace how a miniature 5-word LLM reads the ambiguous phrase river bank and predicts whether the next word should be flooded or loaned.    What You Will Submit:     A Short Written Report (PDF, 2–3 pages): Show your work, include your SageMath outputs, and write plain-English explanations that a friend who has never taken linear algebra could understand.    A SageMath Worksheet ( .ipynb or .sagews ): Clean, commented code verifying all calculations.      Step 1: Turning Words into Coordinates (Vectors & Span)  Computers cannot do arithmetic on letters, so an LLM translates every word into a list of numbers (a vector). Suppose our miniature LLM measures every word on three scales from to :   Here is our LLM's 5-word dictionary:   Notice why bank is tricky: it scores on Money and on Nature because the word can mean either a financial bank or a riverbank!    Building New Concepts (Linear Combinations & Span): Can our LLM represent the concept of a financial river —say, —using only and ? Set up a vector equation and solve it. Is in ?    Why Span Matters for AI: Explain why is not in . In plain English, what does this tell us about what happens if an AI's dictionary has no verb vectors?      Step 2: Using Context to Disambiguate Words (Matrix Multiplication)  To understand the phrase river bank, the LLM stores the two word vectors side-by-side as columns of a  Sentence Matrix  :   Next, the LLM blends nearby words together so each word absorbs context from its neighbors. In our 2-word sentence, suppose bank pays attention to river and attention to itself, while river pays to itself and to bank. We encode these percentages into an Attention Matrix  :     Updating the Sentence: Compute the product by hand and verify it in SageMath.    Reading the Result: Look at the second column of , which is the updated vector for bank. Before context, bank was tied at (Money) and (Nature). What are its Money and Nature scores now? Explain in plain English how multiplying by resolved the double meaning of the word bank.      Step 3: Predicting the Next Word (Dot Products & Transformations)  Now that the LLM knows bank refers to a riverbank (the second column of , let's call it ), it needs to pick the next word in the sentence: The river bank _____.   To score our two candidate next-words ( flooded and loaned ), the LLM stacks their vectors as rows of a  Prediction Matrix  :     Computing Word Scores: Multiply . Remember that each entry of is just a dot product between a candidate word and our updated context vector.    Making the Prediction: Which word gets the higher score: flooded or loaned ? Explain in plain language why a larger dot product means a better fit for the next word.      Step 4: Why Deep AI Needs Balance (Eigenvalues & Eigenvectors)  Real LLMs do not just blend context once—they pass the sentence through to layers in a row, multiplying the vector by a transformation matrix at every layer to refine its meaning.  Suppose a simplified layer updates a 2D topic vector using the matrix:     Finding Eigenvalues & Eigenvectors: Find the eigenvalues and eigenvectors of by hand (and confirm in SageMath). Notice that is diagonal, so this should be quick!    Passing Through 20 Layers: Start with our balanced word bank,  . Use SageMath to compute , , and .    Plain-English Takeaway: After layers, what happened to the Money score versus the Nature score? Using eigenvalues, explain to a layperson why real AI engineers must carefully keep layer eigenvalues close to so the AI neither explodes its numbers nor forgets parts of the sentence.      Project Grading Rubric (20 Points)    Linear Algebra Accuracy (8 pts)   7–8 pts (Exemplary): Span setup, matrix products ( and ), and eigenvalues\/eigenvectors are completely accurate. 4–6 pts (Developing): Correct setup, but minor arithmetic or matrix-dimension errors occur. 0–3 pts (Needs Improvement): Major errors in matrix multiplication, span, or eigenvalue calculation.    Layperson Explanations (6 pts)   5–6 pts (Exemplary): Explanations clearly connect the math to how an AI disambiguates words and predicts text, using zero unexplained jargon. 3–4 pts (Developing): Explanations are accurate but read like a math textbook rather than an intuitive explanation for a layperson. 0–2 pts (Needs Improvement): Explanations are missing or misinterpret what the numbers mean.    SageMath Verification (4 pts)   4 pts (Exemplary): SageMath worksheet runs cleanly, is clearly labeled by step, and matches the report. 2–3 pts (Developing): Code runs with minor issues or lacks clear comments. 0–1 pt (Needs Improvement): Worksheet is missing or does not run.    Organization & Timeliness (2 pts)   2 pts (Exemplary): Neat, easy to read, and submitted on time. 1 pt (Developing): Loosely organized or submitted within 48 hours past the deadline. 0 pts (Needs Improvement): Incomplete or submitted more than 48 hours late.     "
+  "body": " Course Project: How ChatGPT Predicts the Next Word    In 1998, Google revolutionized web search by treating the internet as a giant matrix and ranking webpages using a single eigenvector. Twenty-five years later, Large Language Models (LLMs) like ChatGPT use the exact same linear algebra toolkit—vectors, span, dot products, matrix multiplication, null spaces, and eigenvalues—to read context and predict the next word in a sentence.  In this two-part project, you will first work through the linear algebra behind Google's PageRank algorithm (following Section 4.5 of David Austin's Understanding Linear Algebra ) and then build a multi-step miniature Large Language Model to see how modern AI processes word order, disambiguates meaning, trains its parameters, and predicts text.   What You Will Submit:     A Written Report (PDF, 4–5 pages): Show your mathematical setups, include your SageMath outputs, and write clear, plain-English explanations aimed at a friend who has never taken linear algebra.    SageMath: Clean SageMath code verifying all matrix and eigenvalue computations.      Part 1: Ranking the Web with Google's PageRank  Suppose a tiny internet consists of webpages—Page 1, Page 2, Page 3, and Page 4—with the following directed hyperlinks:   Page 1 links to Page 2 and Page 3.  Page 2 links only to Page 3.  Page 3 links to Page 1, Page 2, and Page 4.  Page 4 has no outgoing links (a dangling node ).   Following David Austin's setup in Section 4.5, we model a random web surfer who clicks outgoing links at random. If a page has outgoing links, the surfer follows each link with probability . If a page has no outgoing links, the surfer jumps to any of the pages with equal probability .    Building the Stochastic Matrix : Construct the transition matrix , where entry is the probability of moving from Page to Page . Verify that every column of sums to (making a stochastic matrix ).    Adding the Damping Factor ( Random Teleportation ): To prevent surfers from getting trapped in closed loops, Google modifies using a damping factor : where is the matrix with every entry equal to . Use SageMath to compute . Explain why every entry of is strictly positive and why its columns still sum to .    Finding the PageRank Vector: Start with an equal probability vector . Use SageMath to compute and , and also compute the eigenvectors of directly. Verify that the sequence converges to the unique steady-state eigenvector satisfying (eigenvalue ), and rank the four webpages from most important to least important.    Plain-English Summary: Explain to a layperson how the steady-state eigenvector measures webpage importance —specifically why a single link from a high-ranking page boosts a page's score more than several links from low-ranking pages.      Part 2: From Markov Chains to Modern Large Language Models  In Part 1, a stochastic matrix predicted where a random web surfer would click next. Early language models worked the exact same way—treating text generation as a random walk from word to word. In this section, you will see why a basic PageRank-style word model fails, and how modern LLMs solve each limitation using introductory linear algebra.   Stage A: Why a Simple Markov Word Model Fails  Suppose we train a simple language model on a 3-word vocabulary by counting how often each word immediately follows another in a book. This produces a column-stochastic transition matrix (where column gives the probabilities of the next word after word ):     Short-Term Prediction: Suppose a sentence starts with river, represented by . Compute and . According to , what is the most likely second word? According to , what is the most likely third word?    Long-Term Amnesia (Eigenvalues at Work): Use SageMath to find the steady-state eigenvector of (for ) and compare it to . Also compute starting from a completely different first word ( flooded ). In plain English, explain what happens after words and why a Markov chain model suffers from amnesia about how a paragraph began.      Stage B: Word Embeddings, Word Order, and Self-Attention  Modern LLMs fix Markov amnesia by giving every word a rich embedding vector of features and letting every word in a sentence look directly at every other word simultaneously. Suppose our LLM represents words in , where the four coordinates measure:   Here are the base word vectors (before position is added):     Encoding Word Order via Vector Addition: Matrix multiplication by itself cannot tell the difference between river bank and bank river. To fix this, an LLM adds a positional encoding vector  to the -th word in the sentence. For the 2-word phrase river bank, compute and , and store them as columns of the sentence matrix .    How Self-Attention Measures Relevance (Dot Products & ): How does an LLM figure out which words in a sentence are related? It computes the Gram (similarity) matrix  , whose entries are the pairwise dot products . Compute . Explain why the off-diagonal dot product is large ( ), whereas if the first word had been a pure finance word like , the dot product with would also be —meaning bank naturally aligns with whichever context word is present.    Updating Meaning via Context Mixing ( ): Based on the similarity scores in Step 4, the LLM builds a column-stochastic Attention Matrix  (so bank blends of river with of itself). Compute . Compare the second column of (call it ) to the original : how did matrix multiplication resolve the ambiguity of the word bank while preserving information about its position?      Stage C: Predicting the Next Word and Training the Matrices  Once the LLM has built the updated context vector for the end of river bank _____, it predicts the next word by multiplying by a  Prediction Matrix  whose rows represent candidate next words ( flooded and loaned ):     Scoring Candidate Words & Blind Spots (Null Space): Compute . Which word wins ( flooded or loaned ), and by how many points? Next, find a basis for the null space  of . In plain English, what does a vector in represent for this language model—why is completely blind to those input vectors?    What Training an LLM Means in Linear Algebra: Suppose before training, the LLM had a poorly tuned prediction matrix . Compute and show that this untrained model wrongly predicts loaned instead of flooded. During training, the LLM is shown billions of real sentences like The river bank flooded and adjusts the entries of its matrices so the correct word gets the highest score. Find a choice of entries for the first row of (keeping the second row fixed) so that flooded scores at least points higher than loaned on .    Big-Picture Synthesis for a Layperson: Write a cohesive 1–2 paragraph summary comparing Google PageRank and Large Language Models . Explain how both technologies convert human knowledge (hyperlinks vs. text) into large matrices, why PageRank looks for a single static eigenvector ( ), and why an LLM dynamically mixes word vectors ( ) and takes dot products ( ) to predict text.       Project Grading Rubric (25 Points)    Linear Algebra Accuracy (10 pts)   9–10 pts (Exemplary): Stochastic matrices , steady-state eigenvectors ( ), positional addition, Gram matrix , context product , and null space \/ prediction calculations are completely accurate.   6–8 pts (Developing): Correct setups, but minor arithmetic, transpose, or null-space errors occur.   0–5 pts (Needs Improvement): Major errors in matrix multiplication, stochastic normalization, or eigenvector setup.    Layperson Explanations (8 pts)   7–8 pts (Exemplary): Explanations clearly translate every mathematical step—steady-state eigenvectors, Markov amnesia, positional encoding, dot-product attention, and training—into intuitive, jargon-free language.   4–6 pts (Developing): Explanations are mathematically sound but read like textbook proofs rather than clear explanations for a non-mathematician.   0–3 pts (Needs Improvement): Explanations are missing, superficial, or misstate how the linear algebra connects to PageRank and LLMs.    SageMath Verification (5 pts)   5 pts (Exemplary): SageMath is clean from top to bottom and matches all numerical results in the report.   3–4 pts (Developing): SageMath executes with minor issues.   0–2 pts (Needs Improvement): SageMath is missing or fails to execute.    Organization & Timeliness (2 pts)   2 pts (Exemplary): Well-organized, easy to read, and submitted on time.   1 pt (Developing): Loosely organized or submitted within 48 hours past the deadline.   0 pts (Automatic Zero): Incomplete or submitted more than 48 hours late.     "
 },
 {
-  "id": "courseproject312-2-1",
+  "id": "courseproject312-2-2",
   "level": "2",
-  "url": "courseproject312.html#courseproject312-2-1",
+  "url": "courseproject312.html#courseproject312-2-2",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "vectors matrix multiplication "
+  "body": "Google's PageRank algorithm Large Language Model "
 },
 {
   "id": "courseproject312-2-3",
@@ -133,7 +133,7 @@ var ptx_lunr_docs = [
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "A Short Written Report (PDF, 2–3 pages): "
+  "body": "A Written Report (PDF, 4–5 pages): "
 },
 {
   "id": "courseproject312-2-4-2-1",
@@ -142,115 +142,142 @@ var ptx_lunr_docs = [
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "A SageMath Worksheet ( .ipynb or .sagews ): "
+  "body": "SageMath: "
 },
 {
-  "id": "proj-step-1-5-1-1",
+  "id": "part-1-pagerank-3-4-1",
   "level": "2",
-  "url": "courseproject312.html#proj-step-1-5-1-1",
+  "url": "courseproject312.html#part-1-pagerank-3-4-1",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "Building New Concepts (Linear Combinations & Span): "
+  "body": "dangling node "
 },
 {
-  "id": "proj-step-1-5-2-1",
+  "id": "part-1-pagerank-5-1-1",
   "level": "2",
-  "url": "courseproject312.html#proj-step-1-5-2-1",
+  "url": "courseproject312.html#part-1-pagerank-5-1-1",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "Why Span Matters for AI: "
+  "body": "Building the Stochastic Matrix : stochastic matrix "
 },
 {
-  "id": "proj-step-2-2",
+  "id": "part-1-pagerank-5-2-1",
   "level": "2",
-  "url": "courseproject312.html#proj-step-2-2",
+  "url": "courseproject312.html#part-1-pagerank-5-2-1",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "Sentence Matrix "
+  "body": "Adding the Damping Factor ( Random Teleportation ): "
 },
 {
-  "id": "proj-step-2-3",
+  "id": "part-1-pagerank-5-3-1",
   "level": "2",
-  "url": "courseproject312.html#proj-step-2-3",
+  "url": "courseproject312.html#part-1-pagerank-5-3-1",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "Attention Matrix "
+  "body": "Finding the PageRank Vector: "
 },
 {
-  "id": "proj-step-2-4-1-1",
+  "id": "part-1-pagerank-5-4-1",
   "level": "2",
-  "url": "courseproject312.html#proj-step-2-4-1-1",
+  "url": "courseproject312.html#part-1-pagerank-5-4-1",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "Updating the Sentence: "
+  "body": "Plain-English Summary: "
 },
 {
-  "id": "proj-step-2-4-2-1",
+  "id": "llm-stage-a-3-1-1",
   "level": "2",
-  "url": "courseproject312.html#proj-step-2-4-2-1",
+  "url": "courseproject312.html#llm-stage-a-3-1-1",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "Reading the Result: "
+  "body": "Short-Term Prediction: "
 },
 {
-  "id": "proj-step-3-3",
+  "id": "llm-stage-a-3-2-1",
   "level": "2",
-  "url": "courseproject312.html#proj-step-3-3",
+  "url": "courseproject312.html#llm-stage-a-3-2-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Long-Term Amnesia (Eigenvalues at Work): "
+},
+{
+  "id": "llm-stage-b-2",
+  "level": "2",
+  "url": "courseproject312.html#llm-stage-b-2",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "embedding vector "
+},
+{
+  "id": "llm-stage-b-4-1-1",
+  "level": "2",
+  "url": "courseproject312.html#llm-stage-b-4-1-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Encoding Word Order via Vector Addition: positional encoding vector "
+},
+{
+  "id": "llm-stage-b-4-2-1",
+  "level": "2",
+  "url": "courseproject312.html#llm-stage-b-4-2-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "How Self-Attention Measures Relevance (Dot Products & ): Gram (similarity) matrix "
+},
+{
+  "id": "llm-stage-b-4-3-1",
+  "level": "2",
+  "url": "courseproject312.html#llm-stage-b-4-3-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Updating Meaning via Context Mixing ( ): Attention Matrix "
+},
+{
+  "id": "llm-stage-c-2",
+  "level": "2",
+  "url": "courseproject312.html#llm-stage-c-2",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
   "body": "Prediction Matrix "
 },
 {
-  "id": "proj-step-3-4-1-1",
+  "id": "llm-stage-c-3-1-1",
   "level": "2",
-  "url": "courseproject312.html#proj-step-3-4-1-1",
+  "url": "courseproject312.html#llm-stage-c-3-1-1",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "Computing Word Scores: dot product "
+  "body": "Scoring Candidate Words & Blind Spots (Null Space): null space "
 },
 {
-  "id": "proj-step-3-4-2-1",
+  "id": "llm-stage-c-3-2-1",
   "level": "2",
-  "url": "courseproject312.html#proj-step-3-4-2-1",
+  "url": "courseproject312.html#llm-stage-c-3-2-1",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "Making the Prediction: "
+  "body": "What Training an LLM Means in Linear Algebra: "
 },
 {
-  "id": "proj-step-4-4-1-1",
+  "id": "llm-stage-c-3-3-1",
   "level": "2",
-  "url": "courseproject312.html#proj-step-4-4-1-1",
+  "url": "courseproject312.html#llm-stage-c-3-3-1",
   "type": "Paragraph (with a defined term)",
   "number": "",
   "title": "",
-  "body": "Finding Eigenvalues & Eigenvectors: "
-},
-{
-  "id": "proj-step-4-4-2-1",
-  "level": "2",
-  "url": "courseproject312.html#proj-step-4-4-2-1",
-  "type": "Paragraph (with a defined term)",
-  "number": "",
-  "title": "",
-  "body": "Passing Through 20 Layers: "
-},
-{
-  "id": "proj-step-4-4-3-1",
-  "level": "2",
-  "url": "courseproject312.html#proj-step-4-4-3-1",
-  "type": "Paragraph (with a defined term)",
-  "number": "",
-  "title": "",
-  "body": "Plain-English Takeaway: "
+  "body": "Big-Picture Synthesis for a Layperson: Google PageRank Large Language Models "
 },
 {
   "id": "sec-assessments",
