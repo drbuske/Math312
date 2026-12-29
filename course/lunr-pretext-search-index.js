@@ -105,8 +105,152 @@ var ptx_lunr_docs = [
   "url": "courseproject312.html",
   "type": "Handout",
   "number": "",
-  "title": "Course Project",
-  "body": " Course Project    Reserved for details on the course project.       "
+  "title": "Course Project: How ChatGPT Predicts the Next Word",
+  "body": " Course Project: How ChatGPT Predicts the Next Word    At its core, a Large Language Model (LLM) like ChatGPT is an autocomplete machine: you give it a sequence of words, and it calculates a score for every word in its dictionary to predict which word comes next. Remarkably, it does this without rules of grammar—it uses only vectors and matrix multiplication .  In this project, you will trace how a miniature 5-word LLM reads the ambiguous phrase river bank and predicts whether the next word should be flooded or loaned.    What You Will Submit:     A Short Written Report (PDF, 2–3 pages): Show your work, include your SageMath outputs, and write plain-English explanations that a friend who has never taken linear algebra could understand.    A SageMath Worksheet ( .ipynb or .sagews ): Clean, commented code verifying all calculations.      Step 1: Turning Words into Coordinates (Vectors & Span)  Computers cannot do arithmetic on letters, so an LLM translates every word into a list of numbers (a vector). Suppose our miniature LLM measures every word on three scales from to :   Here is our LLM's 5-word dictionary:   Notice why bank is tricky: it scores on Money and on Nature because the word can mean either a financial bank or a riverbank!    Building New Concepts (Linear Combinations & Span): Can our LLM represent the concept of a financial river —say, —using only and ? Set up a vector equation and solve it. Is in ?    Why Span Matters for AI: Explain why is not in . In plain English, what does this tell us about what happens if an AI's dictionary has no verb vectors?      Step 2: Using Context to Disambiguate Words (Matrix Multiplication)  To understand the phrase river bank, the LLM stores the two word vectors side-by-side as columns of a  Sentence Matrix  :   Next, the LLM blends nearby words together so each word absorbs context from its neighbors. In our 2-word sentence, suppose bank pays attention to river and attention to itself, while river pays to itself and to bank. We encode these percentages into an Attention Matrix  :     Updating the Sentence: Compute the product by hand and verify it in SageMath.    Reading the Result: Look at the second column of , which is the updated vector for bank. Before context, bank was tied at (Money) and (Nature). What are its Money and Nature scores now? Explain in plain English how multiplying by resolved the double meaning of the word bank.      Step 3: Predicting the Next Word (Dot Products & Transformations)  Now that the LLM knows bank refers to a riverbank (the second column of , let's call it ), it needs to pick the next word in the sentence: The river bank _____.   To score our two candidate next-words ( flooded and loaned ), the LLM stacks their vectors as rows of a  Prediction Matrix  :     Computing Word Scores: Multiply . Remember that each entry of is just a dot product between a candidate word and our updated context vector.    Making the Prediction: Which word gets the higher score: flooded or loaned ? Explain in plain language why a larger dot product means a better fit for the next word.      Step 4: Why Deep AI Needs Balance (Eigenvalues & Eigenvectors)  Real LLMs do not just blend context once—they pass the sentence through to layers in a row, multiplying the vector by a transformation matrix at every layer to refine its meaning.  Suppose a simplified layer updates a 2D topic vector using the matrix:     Finding Eigenvalues & Eigenvectors: Find the eigenvalues and eigenvectors of by hand (and confirm in SageMath). Notice that is diagonal, so this should be quick!    Passing Through 20 Layers: Start with our balanced word bank,  . Use SageMath to compute , , and .    Plain-English Takeaway: After layers, what happened to the Money score versus the Nature score? Using eigenvalues, explain to a layperson why real AI engineers must carefully keep layer eigenvalues close to so the AI neither explodes its numbers nor forgets parts of the sentence.      Project Grading Rubric (20 Points)    Linear Algebra Accuracy (8 pts)   7–8 pts (Exemplary): Span setup, matrix products ( and ), and eigenvalues\/eigenvectors are completely accurate. 4–6 pts (Developing): Correct setup, but minor arithmetic or matrix-dimension errors occur. 0–3 pts (Needs Improvement): Major errors in matrix multiplication, span, or eigenvalue calculation.    Layperson Explanations (6 pts)   5–6 pts (Exemplary): Explanations clearly connect the math to how an AI disambiguates words and predicts text, using zero unexplained jargon. 3–4 pts (Developing): Explanations are accurate but read like a math textbook rather than an intuitive explanation for a layperson. 0–2 pts (Needs Improvement): Explanations are missing or misinterpret what the numbers mean.    SageMath Verification (4 pts)   4 pts (Exemplary): SageMath worksheet runs cleanly, is clearly labeled by step, and matches the report. 2–3 pts (Developing): Code runs with minor issues or lacks clear comments. 0–1 pt (Needs Improvement): Worksheet is missing or does not run.    Organization & Timeliness (2 pts)   2 pts (Exemplary): Neat, easy to read, and submitted on time. 1 pt (Developing): Loosely organized or submitted within 48 hours past the deadline. 0 pts (Needs Improvement): Incomplete or submitted more than 48 hours late.     "
+},
+{
+  "id": "courseproject312-2-1",
+  "level": "2",
+  "url": "courseproject312.html#courseproject312-2-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "vectors matrix multiplication "
+},
+{
+  "id": "courseproject312-2-3",
+  "level": "2",
+  "url": "courseproject312.html#courseproject312-2-3",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "What You Will Submit: "
+},
+{
+  "id": "courseproject312-2-4-1-1",
+  "level": "2",
+  "url": "courseproject312.html#courseproject312-2-4-1-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "A Short Written Report (PDF, 2–3 pages): "
+},
+{
+  "id": "courseproject312-2-4-2-1",
+  "level": "2",
+  "url": "courseproject312.html#courseproject312-2-4-2-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "A SageMath Worksheet ( .ipynb or .sagews ): "
+},
+{
+  "id": "proj-step-1-5-1-1",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-1-5-1-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Building New Concepts (Linear Combinations & Span): "
+},
+{
+  "id": "proj-step-1-5-2-1",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-1-5-2-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Why Span Matters for AI: "
+},
+{
+  "id": "proj-step-2-2",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-2-2",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Sentence Matrix "
+},
+{
+  "id": "proj-step-2-3",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-2-3",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Attention Matrix "
+},
+{
+  "id": "proj-step-2-4-1-1",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-2-4-1-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Updating the Sentence: "
+},
+{
+  "id": "proj-step-2-4-2-1",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-2-4-2-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Reading the Result: "
+},
+{
+  "id": "proj-step-3-3",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-3-3",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Prediction Matrix "
+},
+{
+  "id": "proj-step-3-4-1-1",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-3-4-1-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Computing Word Scores: dot product "
+},
+{
+  "id": "proj-step-3-4-2-1",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-3-4-2-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Making the Prediction: "
+},
+{
+  "id": "proj-step-4-4-1-1",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-4-4-1-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Finding Eigenvalues & Eigenvectors: "
+},
+{
+  "id": "proj-step-4-4-2-1",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-4-4-2-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Passing Through 20 Layers: "
+},
+{
+  "id": "proj-step-4-4-3-1",
+  "level": "2",
+  "url": "courseproject312.html#proj-step-4-4-3-1",
+  "type": "Paragraph (with a defined term)",
+  "number": "",
+  "title": "",
+  "body": "Plain-English Takeaway: "
 },
 {
   "id": "sec-assessments",

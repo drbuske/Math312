@@ -14,7 +14,7 @@
 <!--******************************************-->
 <head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>Course Project</title>
+<title>Course Project: How ChatGPT Predicts the Next Word</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
@@ -208,7 +208,16 @@ eBookConfig.runestone_version = '8.4.8';
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="subsec-calendar.html" class="internal"><span class="title">Calendar</span></a></div></li>
 <li class="toc-item toc-handout"><div class="toc-title-box"><a href="dailyprep312.html" class="internal"><span class="title">Daily Prep</span></a></div></li>
 <li class="toc-item toc-handout"><div class="toc-title-box"><a href="writtenhomework312.html" class="internal"><span class="title">Written Homework</span></a></div></li>
-<li class="toc-item toc-handout active"><div class="toc-title-box"><a href="courseproject312.html" class="internal"><span class="title">Course Project</span></a></div></li>
+<li class="toc-item toc-handout contains-active">
+<div class="toc-title-box"><a href="courseproject312.html" class="internal"><span class="title">Course Project: How ChatGPT Predicts the Next Word</span></a></div>
+<ul class="structural toc-item-list active" id="ptx-toc-group-courseproject312">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="courseproject312.html#proj-step-1" class="internal"><span class="title">Step 1: Turning Words into Coordinates (Vectors &amp; Span)</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="courseproject312.html#proj-step-2" class="internal"><span class="title">Step 2: Using Context to Disambiguate Words (Matrix Multiplication)</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="courseproject312.html#proj-step-3" class="internal"><span class="title">Step 3: Predicting the Next Word (Dot Products &amp; Transformations)</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="courseproject312.html#proj-step-4" class="internal"><span class="title">Step 4: Why Deep AI Needs Balance (Eigenvalues &amp; Eigenvectors)</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="courseproject312.html#proj-rubric" class="internal"><span class="title">Project Grading Rubric (20 Points)</span></a></div></li>
+</ul>
+</li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="sec-assessments.html" class="internal"><span class="title">Assessments and Grades</span></a></div></li>
 </ul>
 </li>
@@ -453,11 +462,220 @@ eBookConfig.runestone_version = '8.4.8';
 </div>
 <section class="handout" id="courseproject312" data-margins="0.75in 0.75in 0.75in 0.75in">
 <h1 class="heading hide-type">
-<span class="type">Handout</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Course Project</span><div class="print-links"><a href="?printpreview=courseproject312" class="print-link" title="Print preview"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8ad;</span></a></div>
+<span class="type">Handout</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Course Project: How ChatGPT Predicts the Next Word</span><div class="print-links"><a href="?printpreview=courseproject312" class="print-link" title="Print preview"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8ad;</span></a></div>
 </h1>
-<section class="onepage" id="courseproject312-2">
-<div class="para" id="courseproject312-2-1">Reserved for details on the course project.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#courseproject312-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
-</div></section><section class="onepage" id="courseproject312-3"></section><div class="autopermalink" aria-hidden="true" data-description="Handout: Course Project"><a tabindex="-1" href="#courseproject312" title="Copy heading and permalink for Handout: Course Project" aria-label="Copy heading and permalink for Handout: Course Project">🔗</a></div>
+<section class="introduction" id="courseproject312-2">
+<div class="para" id="courseproject312-2-1">At its core, a Large Language Model (LLM) like ChatGPT is an autocomplete machine: you give it a sequence of words, and it calculates a score for every word in its dictionary to predict which word comes next. Remarkably, it does this without rules of grammar—it uses only <dfn class="terminology">vectors</dfn> and <dfn class="terminology">matrix multiplication</dfn>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#courseproject312-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="courseproject312-2-2">In this project, you will trace how a miniature 5-word LLM reads the ambiguous phrase “river bank” and predicts whether the next word should be “flooded” or “loaned.”<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#courseproject312-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="courseproject312-2-3">
+<dfn class="terminology">What You Will Submit:</dfn><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#courseproject312-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="courseproject312-2-4">
+<li id="courseproject312-2-4-1">
+<div class="para" id="courseproject312-2-4-1-1">
+<dfn class="terminology">A Short Written Report (PDF, 2–3 pages):</dfn> Show your work, include your SageMath outputs, and write plain-English explanations that a friend who has never taken linear algebra could understand.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#courseproject312-2-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#courseproject312-2-4-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="courseproject312-2-4-2">
+<div class="para" id="courseproject312-2-4-2-1">
+<dfn class="terminology">A SageMath Worksheet (<code class="code-inline tex2jax_ignore">.ipynb</code> or <code class="code-inline tex2jax_ignore">.sagews</code>):</dfn> Clean, commented code verifying all calculations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#courseproject312-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#courseproject312-2-4-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol></section>
+<section class="section" id="proj-step-1">
+<h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Step 1: Turning Words into Coordinates (Vectors &amp; Span)</span>
+</h2>
+<div class="para logical" id="proj-step-1-2">
+<div class="para">Computers cannot do arithmetic on letters, so an LLM translates every word into a list of numbers (a vector). Suppose our miniature LLM measures every word on three scales from <span class="process-math">\(0\)</span> to <span class="process-math">\(10\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="proj-step-1-2-3">
+\begin{equation*}
+\mathbf{v} = \begin{bmatrix} \text{Money / Finance} \\ \text{Nature / Water} \\ \text{Action / Verb} \end{bmatrix}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="proj-step-1-3">
+<div class="para">Here is our LLM’s 5-word dictionary:</div>
+<div class="displaymath process-math" id="proj-step-1-3-1">
+\begin{equation*}
+\mathbf{v}_{\text{river}} = \begin{bmatrix} 0 \\ 10 \\ 0 \end{bmatrix}, \quad
+\mathbf{v}_{\text{money}} = \begin{bmatrix} 10 \\ 0 \\ 0 \end{bmatrix}, \quad
+\mathbf{v}_{\text{bank}} = \begin{bmatrix} 5 \\ 5 \\ 0 \end{bmatrix}, \quad
+\mathbf{v}_{\text{flooded}} = \begin{bmatrix} 0 \\ 8 \\ 9 \end{bmatrix}, \quad
+\mathbf{v}_{\text{loaned}} = \begin{bmatrix} 8 \\ 0 \\ 9 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="proj-step-1-4">Notice why “bank” is tricky: it scores <span class="process-math">\(5\)</span> on Money and <span class="process-math">\(5\)</span> on Nature because the word can mean either a financial bank or a riverbank!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-1-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="proj-step-1-5">
+<li id="proj-step-1-5-1">
+<div class="para" id="proj-step-1-5-1-1">
+<dfn class="terminology">Building New Concepts (Linear Combinations &amp; Span):</dfn> Can our LLM represent the concept of “a financial river”—say, <span class="process-math">\(\mathbf{w} = \begin{bmatrix} 4 \\ 6 \\ 0 \end{bmatrix}\)</span>—using only <span class="process-math">\(\mathbf{v}_{\text{river}}\)</span> and <span class="process-math">\(\mathbf{v}_{\text{bank}}\text{?}\)</span> Set up a vector equation <span class="process-math">\(c_1\mathbf{v}_{\text{river}} + c_2\mathbf{v}_{\text{bank}} = \mathbf{w}\)</span> and solve it. Is <span class="process-math">\(\mathbf{w}\)</span> in <span class="process-math">\(\text{Span}\{\mathbf{v}_{\text{river}}, \mathbf{v}_{\text{bank}}\}\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-1-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#proj-step-1-5-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="proj-step-1-5-2">
+<div class="para" id="proj-step-1-5-2-1">
+<dfn class="terminology">Why Span Matters for AI:</dfn> Explain why <span class="process-math">\(\mathbf{v}_{\text{flooded}}\)</span> is <em class="emphasis">not</em> in <span class="process-math">\(\text{Span}\{\mathbf{v}_{\text{river}}, \mathbf{v}_{\text{money}}, \mathbf{v}_{\text{bank}}\}\text{.}\)</span> In plain English, what does this tell us about what happens if an AI’s dictionary has no verb vectors?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#proj-step-1-5-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Section: Step 1: Turning Words into Coordinates (Vectors &amp; Span)"><a tabindex="-1" href="#proj-step-1" title="Copy heading and permalink for Section: Step 1: Turning Words into Coordinates (Vectors &amp; Span)" aria-label="Copy heading and permalink for Section: Step 1: Turning Words into Coordinates (Vectors &amp; Span)">🔗</a></div>
+</section>
+<section class="section" id="proj-step-2">
+<h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Step 2: Using Context to Disambiguate Words (Matrix Multiplication)</span>
+</h2>
+<div class="para logical" id="proj-step-2-2">
+<div class="para">To understand the phrase “river bank,” the LLM stores the two word vectors side-by-side as columns of a <span class="process-math">\(3 \times 2\)</span> <dfn class="terminology">Sentence Matrix</dfn> <span class="process-math">\(S\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="proj-step-2-2-5">
+\begin{equation*}
+S = \begin{bmatrix} \mathbf{v}_{\text{river}} &amp; \mathbf{v}_{\text{bank}} \end{bmatrix} = \begin{bmatrix} 0 &amp; 5 \\ 10 &amp; 5 \\ 0 &amp; 0 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="proj-step-2-3">
+<div class="para">Next, the LLM blends nearby words together so each word absorbs context from its neighbors. In our 2-word sentence, suppose “bank” pays <span class="process-math">\(60\%\)</span> attention to “river” and <span class="process-math">\(40\%\)</span> attention to itself, while “river” pays <span class="process-math">\(80\%\)</span> to itself and <span class="process-math">\(20\%\)</span> to “bank.” We encode these percentages into an <dfn class="terminology">Attention Matrix</dfn> <span class="process-math">\(C\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="proj-step-2-3-11">
+\begin{equation*}
+C = \begin{bmatrix} 0.8 &amp; 0.6 \\ 0.2 &amp; 0.4 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="proj-step-2-4">
+<li id="proj-step-2-4-1">
+<div class="para" id="proj-step-2-4-1-1">
+<dfn class="terminology">Updating the Sentence:</dfn> Compute the product <span class="process-math">\(S_{\text{new}} = SC\)</span> by hand and verify it in SageMath.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-2-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#proj-step-2-4-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="proj-step-2-4-2">
+<div class="para" id="proj-step-2-4-2-1">
+<dfn class="terminology">Reading the Result:</dfn> Look at the second column of <span class="process-math">\(S_{\text{new}}\text{,}\)</span> which is the updated vector for “bank.” Before context, “bank” was tied at <span class="process-math">\(5\)</span> (Money) and <span class="process-math">\(5\)</span> (Nature). What are its Money and Nature scores now? Explain in plain English how multiplying <span class="process-math">\(S\)</span> by <span class="process-math">\(C\)</span> resolved the double meaning of the word “bank.”<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#proj-step-2-4-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Section: Step 2: Using Context to Disambiguate Words (Matrix Multiplication)"><a tabindex="-1" href="#proj-step-2" title="Copy heading and permalink for Section: Step 2: Using Context to Disambiguate Words (Matrix Multiplication)" aria-label="Copy heading and permalink for Section: Step 2: Using Context to Disambiguate Words (Matrix Multiplication)">🔗</a></div>
+</section>
+<section class="section" id="proj-step-3">
+<h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Step 3: Predicting the Next Word (Dot Products &amp; Transformations)</span>
+</h2>
+<div class="para" id="proj-step-3-2">Now that the LLM knows “bank” refers to a riverbank (the second column of <span class="process-math">\(S_{\text{new}}\text{,}\)</span> let’s call it <span class="process-math">\(\mathbf{b}_{\text{new}}\)</span>), it needs to pick the next word in the sentence: “The river bank _____.”<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="proj-step-3-3">
+<div class="para">To score our two candidate next-words (“flooded” and “loaned”), the LLM stacks their vectors as <em class="emphasis">rows</em> of a <span class="process-math">\(2 \times 3\)</span> <dfn class="terminology">Prediction Matrix</dfn> <span class="process-math">\(P\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="proj-step-3-3-7">
+\begin{equation*}
+P = \begin{bmatrix} \mathbf{v}_{\text{flooded}}^T \\ \mathbf{v}_{\text{loaned}}^T \end{bmatrix} = \begin{bmatrix} 0 &amp; 8 &amp; 9 \\ 8 &amp; 0 &amp; 9 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="proj-step-3-4">
+<li id="proj-step-3-4-1">
+<div class="para" id="proj-step-3-4-1-1">
+<dfn class="terminology">Computing Word Scores:</dfn> Multiply <span class="process-math">\(\mathbf{scores} = P\,\mathbf{b}_{\text{new}}\text{.}\)</span> Remember that each entry of <span class="process-math">\(P\,\mathbf{b}_{\text{new}}\)</span> is just a <dfn class="terminology">dot product</dfn> between a candidate word and our updated context vector.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-3-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#proj-step-3-4-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="proj-step-3-4-2">
+<div class="para" id="proj-step-3-4-2-1">
+<dfn class="terminology">Making the Prediction:</dfn> Which word gets the higher score: “flooded” or “loaned”? Explain in plain language why a larger dot product means a better fit for the next word.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-3-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#proj-step-3-4-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Section: Step 3: Predicting the Next Word (Dot Products &amp; Transformations)"><a tabindex="-1" href="#proj-step-3" title="Copy heading and permalink for Section: Step 3: Predicting the Next Word (Dot Products &amp; Transformations)" aria-label="Copy heading and permalink for Section: Step 3: Predicting the Next Word (Dot Products &amp; Transformations)">🔗</a></div>
+</section>
+<section class="section" id="proj-step-4">
+<h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Step 4: Why Deep AI Needs Balance (Eigenvalues &amp; Eigenvectors)</span>
+</h2>
+<div class="para" id="proj-step-4-2">Real LLMs do not just blend context once—they pass the sentence through <span class="process-math">\(50\)</span> to <span class="process-math">\(100\)</span> layers in a row, multiplying the vector by a transformation matrix at every layer to refine its meaning.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="proj-step-4-3">
+<div class="para">Suppose a simplified layer updates a 2D topic vector <span class="process-math">\(\mathbf{x} = \begin{bmatrix} \text{Money} \\ \text{Nature} \end{bmatrix}\)</span> using the matrix:</div>
+<div class="displaymath process-math" id="proj-step-4-3-2">
+\begin{equation*}
+A = \begin{bmatrix} 1.5 &amp; 0 \\ 0 &amp; 0.5 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-4-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ol class="decimal" id="proj-step-4-4">
+<li id="proj-step-4-4-1">
+<div class="para" id="proj-step-4-4-1-1">
+<dfn class="terminology">Finding Eigenvalues &amp; Eigenvectors:</dfn> Find the eigenvalues and eigenvectors of <span class="process-math">\(A\)</span> by hand (and confirm in SageMath). Notice that <span class="process-math">\(A\)</span> is diagonal, so this should be quick!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-4-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#proj-step-4-4-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="proj-step-4-4-2">
+<div class="para" id="proj-step-4-4-2-1">
+<dfn class="terminology">Passing Through 20 Layers:</dfn> Start with our balanced word “bank,” <span class="process-math">\(\mathbf{x}_0 = \begin{bmatrix} 5 \\ 5 \end{bmatrix}\text{.}\)</span> Use SageMath to compute <span class="process-math">\(A^5\mathbf{x}_0\text{,}\)</span> <span class="process-math">\(A^{10}\mathbf{x}_0\text{,}\)</span> and <span class="process-math">\(A^{20}\mathbf{x}_0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-4-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#proj-step-4-4-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="proj-step-4-4-3">
+<div class="para" id="proj-step-4-4-3-1">
+<dfn class="terminology">Plain-English Takeaway:</dfn> After <span class="process-math">\(20\)</span> layers, what happened to the Money score versus the Nature score? Using eigenvalues, explain to a layperson why real AI engineers must carefully keep layer eigenvalues close to <span class="process-math">\(1\)</span> so the AI neither “explodes” its numbers nor “forgets” parts of the sentence.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-step-4-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#proj-step-4-4-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Section: Step 4: Why Deep AI Needs Balance (Eigenvalues &amp; Eigenvectors)"><a tabindex="-1" href="#proj-step-4" title="Copy heading and permalink for Section: Step 4: Why Deep AI Needs Balance (Eigenvalues &amp; Eigenvectors)" aria-label="Copy heading and permalink for Section: Step 4: Why Deep AI Needs Balance (Eigenvalues &amp; Eigenvectors)">🔗</a></div>
+</section>
+<section class="section" id="proj-rubric">
+<h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Project Grading Rubric (20 Points)</span>
+</h2>
+<dl class="description-list">
+<dt id="proj-rubric-2-1">Linear Algebra Accuracy (8 pts)<div class="autopermalink" aria-hidden="true" data-description="Item: Linear Algebra Accuracy (8 pts)"><a tabindex="-1" href="#proj-rubric-2-1" title="Copy heading and permalink for Item: Linear Algebra Accuracy (8 pts)" aria-label="Copy heading and permalink for Item: Linear Algebra Accuracy (8 pts)">🔗</a></div>
+</dt>
+<dd>
+<div class="para" id="proj-rubric-2-1-2">
+<em class="alert">7–8 pts (Exemplary):</em> Span setup, matrix products (<span class="process-math">\(SC\)</span> and <span class="process-math">\(P\mathbf{b}_{\text{new}}\)</span>), and eigenvalues/eigenvectors are completely accurate. <em class="alert">4–6 pts (Developing):</em> Correct setup, but minor arithmetic or matrix-dimension errors occur. <em class="alert">0–3 pts (Needs Improvement):</em> Major errors in matrix multiplication, span, or eigenvalue calculation.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-rubric-2-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</dd>
+<dt id="proj-rubric-2-2">Layperson Explanations (6 pts)<div class="autopermalink" aria-hidden="true" data-description="Item: Layperson Explanations (6 pts)"><a tabindex="-1" href="#proj-rubric-2-2" title="Copy heading and permalink for Item: Layperson Explanations (6 pts)" aria-label="Copy heading and permalink for Item: Layperson Explanations (6 pts)">🔗</a></div>
+</dt>
+<dd>
+<div class="para" id="proj-rubric-2-2-2">
+<em class="alert">5–6 pts (Exemplary):</em> Explanations clearly connect the math to how an AI disambiguates words and predicts text, using zero unexplained jargon. <em class="alert">3–4 pts (Developing):</em> Explanations are accurate but read like a math textbook rather than an intuitive explanation for a layperson. <em class="alert">0–2 pts (Needs Improvement):</em> Explanations are missing or misinterpret what the numbers mean.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-rubric-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</dd>
+<dt id="proj-rubric-2-3">SageMath Verification (4 pts)<div class="autopermalink" aria-hidden="true" data-description="Item: SageMath Verification (4 pts)"><a tabindex="-1" href="#proj-rubric-2-3" title="Copy heading and permalink for Item: SageMath Verification (4 pts)" aria-label="Copy heading and permalink for Item: SageMath Verification (4 pts)">🔗</a></div>
+</dt>
+<dd>
+<div class="para" id="proj-rubric-2-3-2">
+<em class="alert">4 pts (Exemplary):</em> SageMath worksheet runs cleanly, is clearly labeled by step, and matches the report. <em class="alert">2–3 pts (Developing):</em> Code runs with minor issues or lacks clear comments. <em class="alert">0–1 pt (Needs Improvement):</em> Worksheet is missing or does not run.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-rubric-2-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</dd>
+<dt id="proj-rubric-2-4">Organization &amp; Timeliness (2 pts)<div class="autopermalink" aria-hidden="true" data-description="Item: Organization &amp; Timeliness (2 pts)"><a tabindex="-1" href="#proj-rubric-2-4" title="Copy heading and permalink for Item: Organization &amp; Timeliness (2 pts)" aria-label="Copy heading and permalink for Item: Organization &amp; Timeliness (2 pts)">🔗</a></div>
+</dt>
+<dd>
+<div class="para" id="proj-rubric-2-4-2">
+<em class="alert">2 pts (Exemplary):</em> Neat, easy to read, and submitted on time. <em class="alert">1 pt (Developing):</em> Loosely organized or submitted within 48 hours past the deadline. <em class="alert">0 pts (Needs Improvement):</em> Incomplete or submitted more than 48 hours late.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#proj-rubric-2-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</dd>
+</dl>
+<div class="autopermalink" aria-hidden="true" data-description="Section: Project Grading Rubric (20 Points)"><a tabindex="-1" href="#proj-rubric" title="Copy heading and permalink for Section: Project Grading Rubric (20 Points)" aria-label="Copy heading and permalink for Section: Project Grading Rubric (20 Points)">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Handout: Course Project: How ChatGPT Predicts the Next Word"><a tabindex="-1" href="#courseproject312" title="Copy heading and permalink for Handout: Course Project: How ChatGPT Predicts the Next Word" aria-label="Copy heading and permalink for Handout: Course Project: How ChatGPT Predicts the Next Word">🔗</a></div>
 </section>
 </div>
 <div id="ptx-content-footer" class="ptx-content-footer">
